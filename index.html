@@ -541,7 +541,7 @@ const token=getTokenFromLiffUrl();if(!/^[0-9a-f-]{36}$/i.test(token)){root.textC
             tr.append(nameCell,contentCell,amountCell);tbody.append(tr);
           }
           table.append(tbody);value.append(table);
-        }else if(/^(搬出元|搬入先|住所|立寄所\d+)$/.test(item.label||'')){
+        }else if(/^(搬出元|搬入先|住所|立寄所\d+|作業場所|ちょこ楽作業場所|ちょこ楽の作業場所|作業場所住所)$/.test(item.label||'')){
           row.classList.add('address-row');
           value.className='value address-value';
 
@@ -565,7 +565,7 @@ const token=getTokenFromLiffUrl();if(!/^[0-9a-f-]{36}$/i.test(token)){root.textC
           addressMain.className='address-main';
           const addressSub=document.createElement('div');
           addressSub.className='address-building';
-          const buildingMatch=addressText.match(/^(.+?\d+(?:-\d+)+)\s+(.+)$/);
+          const buildingMatch=addressText.match(/^(.*?\d+(?:丁目)?(?:[-－−ー番地号]\s*\d+)*(?:番地?|番|号)?)\s+(.+)$/);
           if(buildingMatch){
             addressMain.textContent=buildingMatch[1].trim();
             addressSub.textContent=[buildingMatch[2].trim(),floorText].filter(Boolean).join('　｜　');
